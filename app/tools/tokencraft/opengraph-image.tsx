@@ -7,6 +7,8 @@ import { formatRate } from "./_lib/costs";
 export const alt = "TokenCraft by Nor AI: token counter and LLM cost calculator";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Rendered once at build: production is a static export (no server).
+export const dynamic = "force-static";
 
 const BOARD = ["gpt-6-luna", "claude-sonnet-5.5", "claude-haiku-5.5", "gpt-6.1-sol"]
   .map((k) => INITIAL_MODEL_REGISTRY[k])

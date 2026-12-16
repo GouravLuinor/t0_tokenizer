@@ -27,8 +27,10 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: "npm run build && npm run start",
-    url: "http://localhost:3000",
+    // Production is a static export on Cloudflare: build out/ and serve it
+    // with Cloudflare's own runtime (same _headers and _redirects).
+    command: "sh scripts/serve-static.sh",
+    url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 240 * 1000,
   },

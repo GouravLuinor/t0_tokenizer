@@ -50,3 +50,6 @@ t0_ideas.md
 
 # impeccable scratch
 /.impeccable/questions/
+
+# Cloudflare static export and local wrangler state
+.wrangler/

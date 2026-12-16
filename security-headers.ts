@@ -15,11 +15,11 @@ export type SecurityHeader = { key: string; value: string };
 export function buildSecurityHeaders(isDev: boolean): SecurityHeader[] {
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://openrouter.ai https://*.supabase.co wss://*.supabase.co",
+    "connect-src 'self' https://openrouter.ai https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com",
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",
     "base-uri 'self'",
